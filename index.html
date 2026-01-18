@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieHub - Discover Movies</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>MovieHub</h1>
+                </div>
+
+                <button class="burger-menu" id="burgerMenu" aria-label="Toggle menu">
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                </button>
+                
+                <nav class="nav" id="navMenu">
+                    <div class="dropdown">
+                        <button class="dropdown-btn" id="dropdownToggle">
+                            Categories
+                            <svg class="dropdown-icon" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="#" data-category="action">Action</a>
+                            <a href="#" data-category="comedy">Comedy</a>
+                            <a href="#" data-category="drama">Drama</a>
+                            <a href="#" data-category="horror">Horror</a>
+                            <a href="#" data-category="sci-fi">Sci-Fi</a>
+                            <a href="#" data-category="thriller">Thriller</a>
+                            <a href="#" data-category="romance">Romance</a>
+                            <a href="#" data-category="animation">Animation</a>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search movies...">
+                        <button id="searchBtn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M19 19L14.65 14.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <button class="watchlist-icon" id="watchlistToggle" title="My Watchlist">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="watchlist-count" id="watchlistCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero-banner" id="heroBanner">
+            <div class="hero-content">
+                <div class="container">
+                    <div class="hero-info">
+                        <img src="" alt="Featured Movie" class="hero-poster" id="heroPoster">
+                        <div class="hero-details">
+                            <h1 class="hero-title" id="heroTitle">Loading...</h1>
+                            <div class="hero-meta" id="heroMeta"></div>
+                            <p class="hero-plot" id="heroPlot">Loading movie information...</p>
+                            <div class="hero-actions">
+                                <button class="hero-btn hero-btn-primary" id="heroDetailsBtn">More Info</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <section class="section recently-viewed-section" id="recentlyViewedSection" style="display: none;">
+                <div class="section-header">
+                    <h2>Recently Viewed</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div id="recentlyViewedMovies" class="movie-grid"></div>
+            </section>
+
+            <section class="section watchlist-section" id="watchlistSection" style="display: none;">
+                <div class="section-header">
+                    <h2>My Watchlist</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div id="watchlistMovies" class="movie-grid"></div>
+            </section>
+
+            <section class="trending-section">
+                <div class="section-header">
+                    <h2>Trending Movies</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div id="trendingMovies" class="movie-grid">
+                </div>
+            </section>
+
+            <section class="search-results-section" id="searchResultsSection" style="display: none;">
+                <div class="section-header">
+                    <h2 id="sectionTitle">Search Results</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div id="searchResults" class="movie-grid">
+                </div>
+                
+                <div id="pagination" class="pagination">
+                    <button id="prevBtn" class="pagination-btn" disabled>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Previous
+                    </button>
+                    <div id="pageNumbers" class="page-numbers"></div>
+                    <button id="nextBtn" class="pagination-btn">
+                        Next
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="movieModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <div id="modalBody" class="modal-body">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
